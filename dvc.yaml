@@ -1,0 +1,8 @@
+stages:
+  clean:
+    cmd: python src/limpiar.py
+    deps:
+    - data/raw/dataset.csv
+    - src/limpiar.py
+    outs:
+    - data/processed/clean.csv
