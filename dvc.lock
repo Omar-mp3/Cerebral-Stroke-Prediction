@@ -1,0 +1,55 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python src/preprocess.py
+    deps:
+    - path: data/raw/dataset.csv
+      hash: md5
+      md5: fe8a6875746c3472a339daa5d562b80e
+      size: 2635787
+    - path: src/preprocess.py
+      hash: md5
+      md5: e47671ce4b2eeae8c7891cf64078290c
+      size: 4549
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: 190049cb773f3a77dffb4702321884b3.dir
+      size: 5867995
+      nfiles: 4
+  knn:
+    cmd: python src/knn.py
+    deps:
+    - path: data/processed/X_test_scaled.csv
+      hash: md5
+      md5: ce58e9fb06fa52de620dfc2183aa56e4
+      size: 1147495
+    - path: data/processed/X_train_scaled.csv
+      hash: md5
+      md5: 059a7d83f1e2f6bfaf7b4178bbf356ae
+      size: 4590284
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: b4a6fc1984fd135ef785bb2282ed1741
+      size: 26048
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: e07eb245f1641fdefdbe60ccca5b9e9a
+      size: 104168
+    - path: src/knn.py
+      hash: md5
+      md5: c693fa26c177c323a3bbfe3ae8076c10
+      size: 3704
+    outs:
+    - path: models/knn.joblib
+      hash: md5
+      md5: fce90dace91a5af450ec697772a6e3a7
+      size: 12108567
+    - path: reports/matriz_confusion_knn.png
+      hash: md5
+      md5: 7f1382a4a18085a94af8799f654784ad
+      size: 16406
+    - path: reports/metricas_knn.json
+      hash: md5
+      md5: d3b036430cb1e53dfcdc419d4a5401da
+      size: 155

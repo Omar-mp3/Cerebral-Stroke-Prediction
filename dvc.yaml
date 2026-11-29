@@ -6,3 +6,17 @@ stages:
     - src/preprocess.py
     outs:
     - data/processed
+  knn:
+    cmd: python src/knn.py
+    deps:
+    - data/processed/X_train_scaled.csv
+    - data/processed/X_test_scaled.csv
+    - data/processed/y_train.csv
+    - data/processed/y_test.csv
+    - src/knn.py
+    outs:
+    - models/knn.joblib
+    - reports/matriz_confusion_knn.png
+    metrics:
+    - reports/metricas_knn.json:
+        cache: false
