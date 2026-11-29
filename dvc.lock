@@ -38,8 +38,8 @@ stages:
       size: 104168
     - path: src/knn.py
       hash: md5
-      md5: c693fa26c177c323a3bbfe3ae8076c10
-      size: 3704
+      md5: 78fbe5e82a5afc6b062618b4301395d6
+      size: 2753
     outs:
     - path: models/knn.joblib
       hash: md5
