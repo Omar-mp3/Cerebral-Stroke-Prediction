@@ -5,17 +5,17 @@ stages:
     deps:
     - path: data/raw/dataset.csv
       hash: md5
-      md5: fe8a6875746c3472a339daa5d562b80e
-      size: 2635787
+      md5: fc7518e8111f621067fc8b093f0cee79
+      size: 2592386
     - path: src/preprocess.py
       hash: md5
-      md5: f5bee4bd588cec7bd9d350ffccb3fa45
-      size: 4761
+      md5: a199fc99756cb6c22a0838fbb610c08b
+      size: 4634
     outs:
     - path: data/processed
       hash: md5
-      md5: ef706108d928881e84b935e192e8bc82.dir
-      size: 9756554
+      md5: 6daf213c0ce4be4178d52fbeaa776abe.dir
+      size: 9626374
       nfiles: 6
   knn:
     cmd: python src/knn.py
