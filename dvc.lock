@@ -22,37 +22,37 @@ stages:
     deps:
     - path: data/processed/X_test_scaled.csv
       hash: md5
-      md5: aebbb60abe9de4515c9a5ce1e626c492
-      size: 1147495
+      md5: d11a6086299bcc971f74ccfe1cc5fbb7
+      size: 1138824
     - path: data/processed/X_train_scaled.csv
       hash: md5
-      md5: 48b295ad83866d94500a8a4292da875d
-      size: 4590280
+      md5: 48428339db60eec0f109604b913ae4f7
+      size: 4555580
     - path: data/processed/y_test.csv
       hash: md5
-      md5: b4a6fc1984fd135ef785bb2282ed1741
-      size: 26048
+      md5: 671f0743c90fff1b144d0df5544085ba
+      size: 17367
     - path: data/processed/y_train.csv
       hash: md5
-      md5: e07eb245f1641fdefdbe60ccca5b9e9a
-      size: 104168
+      md5: 4a9c7f911ed619883941aa490236164c
+      size: 69447
     - path: src/knn.py
       hash: md5
-      md5: 2b313349aadd7df4683de6857cc2a6e2
-      size: 2833
+      md5: b2239428dcc78ce901e55171bae6ef12
+      size: 3241
     outs:
     - path: models/knn.joblib
       hash: md5
-      md5: 93938d1a4a2b84834634eb95b5c9c393
-      size: 12108567
+      md5: ad0e26725c20e31be433a2aed22e9832
+      size: 17569836
     - path: reports/matriz_confusion_knn.png
       hash: md5
-      md5: 7f1382a4a18085a94af8799f654784ad
-      size: 16406
+      md5: 900e25f256a69530777fb6dceeaf5cd8
+      size: 20353
     - path: reports/metricas_knn.json
       hash: md5
-      md5: d3b036430cb1e53dfcdc419d4a5401da
-      size: 155
+      md5: 8b2d7fc8c9a861298011ee608384b6a5
+      size: 172
   arbol_desicion:
     cmd: python src/arbol_desicion.py
     deps:
