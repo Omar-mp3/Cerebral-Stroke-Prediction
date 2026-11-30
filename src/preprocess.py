@@ -1,3 +1,4 @@
+import os
 import pandas as pd
 import numpy as np
 
@@ -111,6 +112,10 @@ def main():
     X_train_scaled[NUM_FEATURES] = scaler.fit_transform(X_train_clean[NUM_FEATURES])
     X_test_scaled[NUM_FEATURES] = scaler.transform(X_test_clean[NUM_FEATURES])
 
+    os.makedirs("data/processed", exist_ok=True)
+
+    X_train_clean.to_csv("data/processed/X_train_clean.csv", index=False)
+    X_test_clean.to_csv("data/processed/X_test_clean.csv", index=False)
     X_train_scaled.to_csv("data/processed/X_train_scaled.csv", index=False)
     X_test_scaled.to_csv("data/processed/X_test_scaled.csv", index=False)
     y_train.to_csv("data/processed/y_train.csv", index=False)

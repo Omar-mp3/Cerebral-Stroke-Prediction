@@ -1,0 +1,13 @@
+{
+    "best_params": {
+        "criterion": "entropy",
+        "max_depth": 4,
+        "min_samples_leaf": 25
+    },
+    "cv_f1": 0.1148,
+    "test_roc_auc": 0.8244,
+    "test_pr_auc": 0.0668,
+    "test_f1": 0.1069,
+    "test_precision": 0.0576,
+    "test_recall": 0.7452
+}

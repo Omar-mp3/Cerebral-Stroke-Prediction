@@ -9,25 +9,25 @@ stages:
       size: 2635787
     - path: src/preprocess.py
       hash: md5
-      md5: e47671ce4b2eeae8c7891cf64078290c
-      size: 4549
+      md5: 2d57af961a19a428e7366705e8aa2042
+      size: 4699
     outs:
     - path: data/processed
       hash: md5
-      md5: 190049cb773f3a77dffb4702321884b3.dir
-      size: 5867995
-      nfiles: 4
+      md5: a9b07efb86e0841183f29dbcbb702480.dir
+      size: 9756587
+      nfiles: 6
   knn:
     cmd: python src/knn.py
     deps:
     - path: data/processed/X_test_scaled.csv
       hash: md5
-      md5: ce58e9fb06fa52de620dfc2183aa56e4
+      md5: aebbb60abe9de4515c9a5ce1e626c492
       size: 1147495
     - path: data/processed/X_train_scaled.csv
       hash: md5
-      md5: 059a7d83f1e2f6bfaf7b4178bbf356ae
-      size: 4590284
+      md5: 48b295ad83866d94500a8a4292da875d
+      size: 4590280
     - path: data/processed/y_test.csv
       hash: md5
       md5: b4a6fc1984fd135ef785bb2282ed1741
@@ -38,12 +38,12 @@ stages:
       size: 104168
     - path: src/knn.py
       hash: md5
-      md5: 78fbe5e82a5afc6b062618b4301395d6
-      size: 2753
+      md5: 2b313349aadd7df4683de6857cc2a6e2
+      size: 2833
     outs:
     - path: models/knn.joblib
       hash: md5
-      md5: fce90dace91a5af450ec697772a6e3a7
+      md5: 93938d1a4a2b84834634eb95b5c9c393
       size: 12108567
     - path: reports/matriz_confusion_knn.png
       hash: md5
@@ -53,3 +53,47 @@ stages:
       hash: md5
       md5: d3b036430cb1e53dfcdc419d4a5401da
       size: 155
+  arbol_desicion:
+    cmd: python src/arbol_desicion.py
+    deps:
+    - path: data/processed/X_test_clean.csv
+      hash: md5
+      md5: 66a40a0ddba2984ae7a05a90678c2a1d
+      size: 778164
+    - path: data/processed/X_train_clean.csv
+      hash: md5
+      md5: 68ef34160593b6ac54ecf2e26ff2f413
+      size: 3110432
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: b4a6fc1984fd135ef785bb2282ed1741
+      size: 26048
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: e07eb245f1641fdefdbe60ccca5b9e9a
+      size: 104168
+    - path: src/arbol_desicion.py
+      hash: md5
+      md5: d7e0fae7195a412ce2f500edba38405f
+      size: 3435
+    outs:
+    - path: models/decision_tree.joblib
+      hash: md5
+      md5: 41deb1774831828fce759ebcd5cdebc6
+      size: 4121
+    - path: reports/arbol_decision.png
+      hash: md5
+      md5: 6c469f1a3f2c42d18854fc07ca4665bb
+      size: 331272
+    - path: reports/importancia_variables_dt.png
+      hash: md5
+      md5: 0b8e0a39e67d38aa49a0ab0c0124cc5b
+      size: 33481
+    - path: reports/matriz_confusion_dt.png
+      hash: md5
+      md5: 159d66d93dd59893a43f991cd7d97b36
+      size: 27413
+    - path: reports/metricas_dt.json
+      hash: md5
+      md5: 28f64fa61921034984b8e3f0f30dd7e8
+      size: 285
