@@ -14,20 +14,20 @@ stages:
     outs:
     - path: data/processed
       hash: md5
-      md5: 6daf213c0ce4be4178d52fbeaa776abe.dir
-      size: 9626374
+      md5: 618ac5115c83900d57434a4255d7f27d.dir
+      size: 9626321
       nfiles: 6
   knn:
     cmd: python src/knn.py
     deps:
     - path: data/processed/X_test_scaled.csv
       hash: md5
-      md5: d11a6086299bcc971f74ccfe1cc5fbb7
-      size: 1138824
+      md5: 36e596df4f246af85af563fa923f48eb
+      size: 1138820
     - path: data/processed/X_train_scaled.csv
       hash: md5
-      md5: 48428339db60eec0f109604b913ae4f7
-      size: 4555580
+      md5: ef5fdc6066beb725174f95d2c674ef71
+      size: 4555551
     - path: data/processed/y_test.csv
       hash: md5
       md5: 671f0743c90fff1b144d0df5544085ba
@@ -43,7 +43,7 @@ stages:
     outs:
     - path: models/knn.joblib
       hash: md5
-      md5: ad0e26725c20e31be433a2aed22e9832
+      md5: c50cc6eff489647c6f620947de663951
       size: 17569836
     - path: reports/matriz_confusion_knn.png
       hash: md5

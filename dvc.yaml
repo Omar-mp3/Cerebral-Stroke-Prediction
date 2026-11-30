@@ -15,7 +15,8 @@ stages:
     - data/processed/y_test.csv
     - src/knn.py
     outs:
-    - models/knn.joblib
+    - models/knn.joblib:
+        cache: false
     - reports/matriz_confusion_knn.png
     metrics:
     - reports/metricas_knn.json:
@@ -29,7 +30,8 @@ stages:
     - data/processed/y_test.csv
     - src/arbol_desicion.py
     outs:
-    - models/decision_tree.joblib
+    - models/decision_tree.joblib:
+        cache: false
     - reports/matriz_confusion_dt.png
     - reports/importancia_variables_dt.png
     - reports/arbol_decision.png
@@ -46,7 +48,8 @@ stages:
     - reports/metricas_regresion_logistica.json
     - src/regresion_logistica.py
     outs:
-    - models/regresion_logistica.joblib
+    - models/regresion_logistica.joblib:
+        cache: false
     - reports/matriz_confusion_regresion_logistica.png
   kmeans:
     cmd: python src/kmeans.py
@@ -55,7 +58,8 @@ stages:
     - data/processed/y_train.csv
     - src/kmeans.py
     outs:
-    - models/kmeans.joblib
+    - models/kmeans.joblib:
+        cache: false
     metrics:
     - reports/metricas_kmeans.json:
         cache: false
