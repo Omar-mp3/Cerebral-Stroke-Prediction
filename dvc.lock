@@ -9,13 +9,13 @@ stages:
       size: 2635787
     - path: src/preprocess.py
       hash: md5
-      md5: 2d57af961a19a428e7366705e8aa2042
-      size: 4699
+      md5: f5bee4bd588cec7bd9d350ffccb3fa45
+      size: 4761
     outs:
     - path: data/processed
       hash: md5
-      md5: a9b07efb86e0841183f29dbcbb702480.dir
-      size: 9756587
+      md5: ef706108d928881e84b935e192e8bc82.dir
+      size: 9756554
       nfiles: 6
   knn:
     cmd: python src/knn.py
@@ -97,3 +97,27 @@ stages:
       hash: md5
       md5: 28f64fa61921034984b8e3f0f30dd7e8
       size: 285
+  kmeans:
+    cmd: python src/kmeans.py
+    deps:
+    - path: data/processed/X_train_scaled.csv
+      hash: md5
+      md5: 3c1d265799b6d60f64e25e8cb4327571
+      size: 4590285
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: e07eb245f1641fdefdbe60ccca5b9e9a
+      size: 104168
+    - path: src/kmeans.py
+      hash: md5
+      md5: f3a5890dda381899a88b44d3cb9e94c3
+      size: 1776
+    outs:
+    - path: models/kmeans.joblib
+      hash: md5
+      md5: 3f6709f34589e4119fe0f3e8bc0b3aea
+      size: 139991
+    - path: reports/metricas_kmeans.json
+      hash: md5
+      md5: 1611bf8a2bacc0b7131a6daa3c19e0d5
+      size: 407

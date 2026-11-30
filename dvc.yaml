@@ -36,3 +36,14 @@ stages:
     metrics:
     - reports/metricas_dt.json:
         cache: false
+  kmeans:
+    cmd: python src/kmeans.py
+    deps:
+    - data/processed/X_train_scaled.csv
+    - data/processed/y_train.csv
+    - src/kmeans.py
+    outs:
+    - models/kmeans.joblib
+    metrics:
+    - reports/metricas_kmeans.json:
+        cache: false
