@@ -18,6 +18,13 @@ RUTA_Y_PRUEBA = "data/processed/y_test.csv"
 COLUMNA_OBJETIVO = "stroke"
 COLUMNAS_NUMERICAS = ["age", "avg_glucose_level", "bmi"]
 
+# Top 14 variables seleccionadas en feature_selection.ipynb
+COLUMNAS_SELECCIONADAS = [
+    "age", "avg_glucose_level", "bmi", "heart_disease", "bmi_missing",
+    "ever_married", "child", "hypertension", "self_employed",
+    "no_smoking_info", "quit_smoking", "never_smoked", "smokes", "urban"
+]
+
 ESCALAR_AQUI = False
 USAR_SMOTE = True
 
@@ -35,9 +42,10 @@ def crear_modelo(k):
 
 
 def main():
-    X_entrenamiento = pd.read_csv(RUTA_X_ENTRENAMIENTO)
+    # Filtramos ambos conjuntos con COLUMNAS_SELECCIONADAS
+    X_entrenamiento = pd.read_csv(RUTA_X_ENTRENAMIENTO)[COLUMNAS_SELECCIONADAS]
     y_entrenamiento = pd.read_csv(RUTA_Y_ENTRENAMIENTO)[COLUMNA_OBJETIVO]
-    X_prueba = pd.read_csv(RUTA_X_PRUEBA)
+    X_prueba = pd.read_csv(RUTA_X_PRUEBA)[COLUMNAS_SELECCIONADAS]
     y_prueba = pd.read_csv(RUTA_Y_PRUEBA)[COLUMNA_OBJETIVO]
 
     validacion = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
@@ -60,6 +68,7 @@ def main():
     predicciones = modelo.predict(X_prueba)
     metricas = {
         "mejor_k": mejor_k,
+        "num_features": len(COLUMNAS_SELECCIONADAS),  
         "accuracy": float(accuracy_score(y_prueba, predicciones)),
         "precision": float(precision_score(y_prueba, predicciones)),
         "recall": float(recall_score(y_prueba, predicciones)),
@@ -71,8 +80,9 @@ def main():
         json.dump(metricas, archivo, indent=2)
 
     ConfusionMatrixDisplay.from_predictions(y_prueba, predicciones)
-    plt.title("Matriz de confusion - KNN")
+    plt.title("Matriz de confusion - KNN (14 features)")
     plt.savefig("reports/matriz_confusion_knn.png")
+    plt.close()
 
     joblib.dump(modelo, "models/knn.joblib")
 
