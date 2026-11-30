@@ -1,0 +1,30 @@
+{
+  "modelo": "regresion_logistica",
+  "regularizacion": "L2",
+  "parametros": {
+    "C": 1.0,
+    "l1_ratio": 0,
+    "class_weight": null,
+    "max_iter": 1000
+  },
+  "umbral": 0.02,
+  "criterio_umbral": "mayor umbral con recall >= 0.80 en validacion cruzada (5 folds) sobre train",
+  "columnas_referencia_eliminadas": [
+    "female",
+    "govt_job",
+    "rural",
+    "quit_smoking"
+  ],
+  "metricas_test": {
+    "log_loss": 0.0748,
+    "roc_auc": 0.8467,
+    "pr_auc": 0.1025,
+    "precision": 0.0583,
+    "recall": 0.7834,
+    "f1": 0.1085,
+    "tp": 123,
+    "fn": 34,
+    "fp": 1987,
+    "tn": 6536
+  }
+}

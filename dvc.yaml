@@ -36,6 +36,18 @@ stages:
     metrics:
     - reports/metricas_dt.json:
         cache: false
+  regresion_logistica:
+    cmd: python src/regresion_logistica.py
+    deps:
+    - data/processed/X_train_scaled.csv
+    - data/processed/X_test_scaled.csv
+    - data/processed/y_train.csv
+    - data/processed/y_test.csv
+    - reports/metricas_regresion_logistica.json
+    - src/regresion_logistica.py
+    outs:
+    - models/regresion_logistica.joblib
+    - reports/matriz_confusion_regresion_logistica.png
   kmeans:
     cmd: python src/kmeans.py
     deps:
