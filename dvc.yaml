@@ -20,7 +20,7 @@ stages:
     metrics:
     - reports/metricas_knn.json:
         cache: false
-  arbol_desicion:
+  arbol_decision:
     cmd: python src/arbol_desicion.py
     deps:
     - data/processed/X_train_clean.csv
