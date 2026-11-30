@@ -102,12 +102,12 @@ stages:
     deps:
     - path: data/processed/X_train_scaled.csv
       hash: md5
-      md5: 3c1d265799b6d60f64e25e8cb4327571
-      size: 4590285
+      md5: ef5fdc6066beb725174f95d2c674ef71
+      size: 4555551
     - path: data/processed/y_train.csv
       hash: md5
-      md5: e07eb245f1641fdefdbe60ccca5b9e9a
-      size: 104168
+      md5: 4a9c7f911ed619883941aa490236164c
+      size: 69447
     - path: src/kmeans.py
       hash: md5
       md5: f3a5890dda381899a88b44d3cb9e94c3
@@ -115,23 +115,23 @@ stages:
     outs:
     - path: models/kmeans.joblib
       hash: md5
-      md5: 3f6709f34589e4119fe0f3e8bc0b3aea
+      md5: 39cc5617c1646b653330cace60d94abd
       size: 139991
     - path: reports/metricas_kmeans.json
       hash: md5
-      md5: 1611bf8a2bacc0b7131a6daa3c19e0d5
-      size: 407
+      md5: abae77d50946c7ac31088dc1440d94ee
+      size: 381
   regresion_logistica:
     cmd: python src/regresion_logistica.py
     deps:
     - path: data/processed/X_test_scaled.csv
       hash: md5
-      md5: d11a6086299bcc971f74ccfe1cc5fbb7
-      size: 1138824
+      md5: 36e596df4f246af85af563fa923f48eb
+      size: 1138820
     - path: data/processed/X_train_scaled.csv
       hash: md5
-      md5: 48428339db60eec0f109604b913ae4f7
-      size: 4555580
+      md5: ef5fdc6066beb725174f95d2c674ef71
+      size: 4555551
     - path: data/processed/y_test.csv
       hash: md5
       md5: 671f0743c90fff1b144d0df5544085ba
@@ -151,9 +151,53 @@ stages:
     outs:
     - path: models/regresion_logistica.joblib
       hash: md5
-      md5: f84cca2fdaf151935254878668410099
+      md5: c6a4c1a2eedc9399d155cac86bf4ad57
       size: 1715
     - path: reports/matriz_confusion_regresion_logistica.png
       hash: md5
       md5: 41a6db36c671a4ee015c8f812b42d81a
       size: 22972
+  arbol_decision:
+    cmd: python src/arbol_desicion.py
+    deps:
+    - path: data/processed/X_test_clean.csv
+      hash: md5
+      md5: da728842c939f06cd8278f951e942c8e
+      size: 769520
+    - path: data/processed/X_train_clean.csv
+      hash: md5
+      md5: f60564ebaa5d61d1555d7b088b51bef2
+      size: 3075616
+    - path: data/processed/y_test.csv
+      hash: md5
+      md5: 671f0743c90fff1b144d0df5544085ba
+      size: 17367
+    - path: data/processed/y_train.csv
+      hash: md5
+      md5: 4a9c7f911ed619883941aa490236164c
+      size: 69447
+    - path: src/arbol_desicion.py
+      hash: md5
+      md5: 8e936ab9f22a07e937c8e7f3d2b78957
+      size: 3337
+    outs:
+    - path: models/decision_tree.joblib
+      hash: md5
+      md5: 341f85a1475bda20c69f4152611eb5c8
+      size: 4153
+    - path: reports/arbol_decision.png
+      hash: md5
+      md5: f04d488147237660f1c55803c03cf131
+      size: 359088
+    - path: reports/importancia_variables_dt.png
+      hash: md5
+      md5: e9e5d2010d65f9118fb75ff643a4718c
+      size: 38250
+    - path: reports/matriz_confusion_dt.png
+      hash: md5
+      md5: 46ddb0209cc19525f5344cc34a84deb7
+      size: 29817
+    - path: reports/metricas_dt.json
+      hash: md5
+      md5: 89adb7f1d21938e784373190b746ff26
+      size: 273
